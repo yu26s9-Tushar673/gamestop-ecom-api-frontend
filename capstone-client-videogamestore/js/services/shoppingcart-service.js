@@ -95,6 +95,13 @@ class ShoppingCartService {
         button.addEventListener("click", () => this.clearCart());
         cartHeader.appendChild(button)
 
+        const checkOutButton = document.createElement("button");
+        checkOutButton.classList.add("btn")
+        checkOutButton.classList.add("btn-success")
+        checkOutButton.innerText = "Check Out";
+        checkOutButton.addEventListener("click", () => this.clearCart());
+        cartHeader.appendChild(checkOutButton)
+
         contentDiv.appendChild(cartHeader)
         main.appendChild(contentDiv);
 
@@ -118,7 +125,7 @@ class ShoppingCartService {
         let photoDiv = document.createElement("div");
         photoDiv.classList.add("photo")
         let img = document.createElement("img");
-        img.src = `/images/products/${item.product.imageUrl}`
+        img.src = `./images/products/${item.product.imageUrl}`
         img.addEventListener("click", () => {
             showImageDetailForm(item.product.name, img.src)
         })
